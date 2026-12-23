@@ -1,10 +1,11 @@
 "use client"
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Canvas } from "@react-three/fiber"
 import { CircleHelp, RotateCcw, Volume2, VolumeX } from "lucide-react"
 import { BALLS, MAX_LEVEL, STARTING_LEVELS, radiusForLevel, type BallState } from "./ball-config"
 import { GameScene } from "./game-scene"
+import { MAPS } from "./map-config"
 
 const BOARD_BOTTOM = -3.95
 const BOARD_LEFT = -4.65
@@ -27,6 +28,7 @@ export function GameShell() {
   const [highestLevel, setHighestLevel] = useState(0)
   const [gameOver, setGameOver] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
+  const [selectedMapIndex, setSelectedMapIndex] = useState(0)
   const ballsRef = useRef<BallState[]>([])
   const nextId = useRef(1)
   const lastDropAt = useRef(0)
@@ -187,6 +189,7 @@ export function GameShell() {
 
   const progress = Math.round((highestLevel / MAX_LEVEL) * 100)
   const nextBall = BALLS[nextLevel]
+  const selectedMap = MAPS[selectedMapIndex]
   const status = highestLevel === MAX_LEVEL ? "MASTER BALL FORMED" : gameOver ? "BOARD PAUSED" : "SYSTEM ONLINE"
   const levelRows = useMemo(() => BALLS.map((ball) => ({ ...ball, unlocked: ball.level <= highestLevel })), [highestLevel])
 
@@ -214,11 +217,11 @@ export function GameShell() {
             <div className="heading-note">Drop two identical orbs together to unlock the next signal.</div>
           </div>
 
-          <div className="board-wrap">
+          <div className="board-wrap" style={{ "--arena-image": `url(${selectedMap.asset})` } as CSSProperties}>
             <div className="board-hud score-box"><div className="score-label">Current score</div><div className="score-value">{score.toLocaleString()}<span>pts</span></div></div>
             <div className="board-hud next-box"><div className="next-copy"><div className="next-label">Next signal</div><div className="next-level">{nextBall.shortName}</div></div><div className="next-preview"><img src={nextBall.asset} alt="Next ball" /></div></div>
             <div className="board-hud drop-guide" />
-            <div className="board-hud bottom-hud"><div className="board-caption"><span>●</span>Seven stages / one crown</div><div className="tip">Click anywhere to drop</div></div>
+            <div className="board-hud bottom-hud"><div className="board-caption"><span>●</span>{selectedMap.name}</div><div className="tip">Click anywhere to drop</div></div>
 
             <Canvas className="board-canvas" orthographic camera={{ position: [0, 0, 10], zoom: 64, near: 0.1, far: 100 }} dpr={[1, 2]}>
               <Suspense fallback={null}><GameScene balls={balls} onDrop={dropBall} /></Suspense>
@@ -229,6 +232,23 @@ export function GameShell() {
         </section>
 
         <aside className="side-panel">
+          <section className="side-card map-card">
+            <div className="side-card-header"><h2>Choose arena</h2><span>{selectedMap.subtitle}</span></div>
+            <div className="map-options">
+              {MAPS.map((map, index) => (
+                <button
+                  className={`map-option ${index === selectedMapIndex ? "selected" : ""}`}
+                  key={map.id}
+                  onClick={() => setSelectedMapIndex(index)}
+                  aria-label={`Select ${map.name}`}
+                  aria-pressed={index === selectedMapIndex}
+                  style={{ "--map-accent": map.accent, backgroundImage: `linear-gradient(180deg, rgba(6, 12, 13, 0.02), rgba(6, 12, 13, 0.62)), url(${map.asset})` } as CSSProperties}
+                >
+                  <span>{map.name}</span>
+                </button>
+              ))}
+            </div>
+          </section>
           <section className="side-card">
             <div className="side-card-header"><h2>Orbital sequence</h2><span>{highestLevel + 1}/7</span></div>
             <div className="level-list">

@@ -159,12 +159,15 @@ button:focus-visible {
   border: 1px solid var(--line);
   border-radius: 28px;
   overflow: hidden;
-  background:
-    linear-gradient(rgba(135, 180, 164, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(135, 180, 164, 0.045) 1px, transparent 1px),
-    radial-gradient(circle at 50% 28%, rgba(85, 147, 123, 0.18), transparent 29%),
-    linear-gradient(180deg, #13201f 0%, #0d1617 68%, #0a1112 100%);
-  background-size: 48px 48px, 48px 48px, auto, auto;
+  --arena-image: none;
+  background-image:
+    linear-gradient(rgba(5, 12, 13, 0.58), rgba(5, 12, 13, 0.82)),
+    linear-gradient(rgba(135, 180, 164, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(135, 180, 164, 0.05) 1px, transparent 1px),
+    var(--arena-image);
+  background-size: cover, 48px 48px, 48px 48px, cover;
+  background-position: center, 0 0, 0 0, center;
+  background-repeat: no-repeat, repeat, repeat, no-repeat;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 20px 80px rgba(0,0,0,.2);
 }
 
@@ -213,6 +216,12 @@ button:focus-visible {
 .side-card h2 { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
 .side-card-header { display: flex; justify-content: space-between; align-items: center; }
 .side-card-header span { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 10px; }
+
+.map-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.map-option { min-height: 68px; display: flex; align-items: end; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background-color: #101818; background-size: cover; background-position: center; color: var(--ink); cursor: pointer; text-align: left; transition: border-color 180ms ease, transform 180ms ease, filter 180ms ease; }
+.map-option span { overflow: hidden; width: 100%; color: #f5f7f4; font-size: 10px; font-weight: 700; line-height: 1.2; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+.map-option:hover { border-color: var(--map-accent); transform: translateY(-2px); filter: saturate(1.08); }
+.map-option.selected { border-color: var(--map-accent); box-shadow: inset 0 0 0 1px var(--map-accent), 0 0 18px color-mix(in srgb, var(--map-accent) 18%, transparent); }
 
 .level-list { display: flex; flex-direction: column; gap: 9px; }
 .level-row { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 10px; color: var(--muted-bright); font-size: 11px; }

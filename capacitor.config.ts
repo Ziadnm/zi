@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.ziad.rollingball3d',
-  appName: 'Rolling Ball 3D',
+  appName: 'ORBIIS',
   webDir: 'out'
 };
 

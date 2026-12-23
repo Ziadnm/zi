@@ -22,8 +22,8 @@ export const BALLS: BallKind[] = [
   { level: 2, name: "Nebula Core", shortName: "Nebula", asset: "/cosmic-nebula.webp", color: "#d18cff", score: 50 },
   { level: 3, name: "Cyber Circuit", shortName: "Circuit", asset: "/cyber-neon.webp", color: "#66e8f4", score: 100 },
   { level: 4, name: "Fireball", shortName: "Fireball", asset: "/fireball.webp", color: "#ff9e62", score: 200 },
-  { level: 5, name: "Violet Pulse", shortName: "Violet", asset: "/violet-pulse.svg", color: "#d18cff", score: 400 },
-  { level: 6, name: "Cosmic Crown", shortName: "Crown", asset: "/cosmic-crown.svg", color: "#f3c77b", score: 800 },
+  { level: 5, name: "Golden Royale", shortName: "Gold", asset: "/golden-royale.webp", color: "#f3c77b", score: 400 },
+  { level: 6, name: "Marble Stone", shortName: "Marble", asset: "/marble-stone.webp", color: "#9ce7bc", score: 800 },
 ]
 
 export const MAX_LEVEL = BALLS.length - 1
